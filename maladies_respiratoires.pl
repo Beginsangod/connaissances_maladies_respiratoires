@@ -8,50 +8,94 @@
 %%
 %%   regle(IdRegle, Hypothese, Antecedents, Score, Source).
 %%
-%%   IdRegle      Atome unique, préfixe du groupe : gr3_regle_001, gr3_regle_002...
-%%   Hypothese    Atome stable (minuscules, sans accents, '_' pour les espaces).
+%%   IdRegle      Atome unique, préfixe du groupe : gr3_regle_001,
+%%                gr3_regle_002...
+%%   Hypothese    Atome stable (minuscules, sans accents).
 %%   Antecedents  Liste d'atomes : faits nécessaires pour déclencher la règle.
 %%   Score        Nombre entre 0 et 1 (PAS une probabilité clinique).
 %%   Source       Référence précise et vérifiable (atome), jamais vide.
 %%
-%% Dépendances : aucune (fichier de faits uniquement, pas de logique ici).
-%%
-%% Exemple d'utilisation (depuis le moteur) :
-%%   ?- regle(Id, H, Ant, Score, Src).
-%%   ?- regle(gr3_regle_001, H, Ant, S, Src).
-%%
-%% ATTENTION : les deux règles ci-dessous sont des EXEMPLES TECHNIQUES.
-%% Les scores et les sources sont des valeurs à remplacer par les données
-%% documentées par le groupe avant toute utilisation.
+%% Dépendances : aucune (fichier de faits uniquement).
 %% ============================================================================
-
+%%
+%% Outil pédagogique uniquement : les règles ci-dessous ne constituent pas
+%% un avis médical et les scores ne sont pas des probabilités cliniques.
+%% ============================================================================
+ 
 :- encoding(utf8).
 
-% Ce fichier partage regle/5 avec maladies_febriles.pl et maladies_digestives.pl.
-% Ces deux directives évitent les erreurs/avertissements au chargement
-% (à confirmer avec G1 et G5 que cette approche est bien celle retenue).
+% Ces directives permettent de partager regle/5 avec les autres bases.
 :- multifile regle/5.
 :- discontiguous regle/5.
 
 % ----------------------------------------------------------------------------
-% EXEMPLE 1 (à remplacer)
+% BRONCHITE AIGUË
 % ----------------------------------------------------------------------------
+% Source : MSF, Guide médical, « Bronchite aiguë ».
+% https://medicalguidelines.msf.org/fr/viewport/CG/francais/bronchite-aigue-16689512.html
 regle(gr3_regle_001,
-      bronchite_aigue,                       % hypothèse
-      [toux, expectoration],                 % antécédents
-      0.50,                                  % score (à justifier, voir README)
-      source_a_completer).                   % source (à remplir)
+      bronchite_aigue,
+      [toux, expectoration],
+      0.50,
+      msf_bronchite_aigue).
 
 % ----------------------------------------------------------------------------
-% EXEMPLE 2 (à remplacer)
+% ASTHME
 % ----------------------------------------------------------------------------
+% Source : GINA, Global Initiative for Asthma, rapports et rapport mondial
+% sur l'asthme.
+% https://ginasthma.org/gina-reports/
 regle(gr3_regle_002,
       asthme,
       [difficulte_respiratoire, sifflements],
       0.60,
-      source_a_completer).
+      gina_asthme).
 
 % ----------------------------------------------------------------------------
-% Ajouter les nouvelles règles ci-dessous, une par bloc, en incrémentant
-% l'identifiant (gr3_regle_003, gr3_regle_004, ...).
+% PNEUMONIE
 % ----------------------------------------------------------------------------
+% Source : Société de Pneumologie de Langue Française,
+% « Infections broncho-pulmonaires communautaires de l'adulte »,
+% recommandation/ouvrage éducatif Item 154.
+% https://cep.splf.fr/wp-content/uploads/2023/07/ITEM_154_INFECTIONS_RESPIRATOIRES_2023.pdf
+regle(gr3_regle_003,
+      pneumonie,
+      [toux, fievre, difficulte_respiratoire],
+      0.85,
+      splf_pneumonie_communautaire).
+
+regle(gr3_regle_004,
+      pneumonie,
+      [toux, fievre, douleur_thoracique],
+      0.80,
+      splf_pneumonie_communautaire).
+
+% ----------------------------------------------------------------------------
+% EXACERBATION DE BPCO
+% ----------------------------------------------------------------------------
+% Source : INESSS, guide sur la prise en charge de l'exacerbation aiguë
+% de la maladie pulmonaire obstructive chronique.
+% https://www.inesss.qc.ca/
+regle(gr3_regle_005,
+      bpco_exacerbation,
+      [difficulte_respiratoire, expectoration],
+      0.75,
+      inesss_bpco_exacerbation).
+
+% ----------------------------------------------------------------------------
+% GRIPPE
+% ----------------------------------------------------------------------------
+% Source : Organisation mondiale de la Santé,
+% prévention et lutte contre les maladies respiratoires aiguës.
+% https://www.who.int/fr/publications/i/item/WHO-CDS-EPR-2007-6
+regle(gr3_regle_006,
+      grippe,
+      [debut_brutal, fievre, toux_seche, fatigue],
+      0.80,
+      oms_grippe).
+
+regle(gr3_regle_007,
+      grippe,
+      [debut_brutal, fievre, douleurs_musculaires],
+      0.75,
+      oms_grippe).
