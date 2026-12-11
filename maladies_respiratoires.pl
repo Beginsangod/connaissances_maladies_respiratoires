@@ -99,3 +99,45 @@ regle(gr3_regle_007,
       [debut_brutal, fievre, douleurs_musculaires],
       0.75,
       oms_grippe).
+% ---------------------------------------------------------------------------
+% BRONCHITE AIGUË  (MedlinePlus ; Manuel MSD)
+% Symptômes types : toux avec mucus, gêne thoracique, fatigue, fièvre
+% modérée ; fait suite à un rhume ou à un syndrome grippal.
+% ---------------------------------------------------------------------------
+regle(gr3_regle_009, bronchite_aigue,
+      [toux, expectoration, fatigue],
+      0.45, medlineplus_bronchite_aigue).
+
+regle(gr3_regle_010, bronchite_aigue,
+      [toux, expectoration, oppression_thoracique, fievre],
+      0.50, medlineplus_bronchite_aigue).
+
+% ---------------------------------------------------------------------------
+% TUBERCULOSE PULMONAIRE  (OMS fiche TB ; CDC ; MSF)
+% Symptômes types : toux prolongée, douleur thoracique, fatigue, perte de
+% poids, fièvre, sueurs nocturnes, parfois crachats sanglants.
+% ---------------------------------------------------------------------------
+regle(gr3_regle_011, tuberculose_pulmonaire,
+      [toux_persistante, perte_poids, sueurs_nocturnes],
+      0.60, oms_tuberculose).
+
+regle(gr3_regle_012, tuberculose_pulmonaire,
+      [toux_persistante, crachats_sanglants],
+      0.50, cdc_tb_symptomes).
+
+regle(gr3_regle_013, tuberculose_pulmonaire,
+      [toux_persistante, fievre, sueurs_nocturnes, perte_poids, fatigue],
+      0.75, oms_tuberculose).
+
+% ---------------------------------------------------------------------------
+% RHUME  (MedlinePlus ; Mayo Clinic)
+% Symptômes types : nez qui coule ou bouché, éternuements, mal de gorge,
+% toux ; fièvre absente ou légère.
+% ---------------------------------------------------------------------------
+regle(gr3_regle_014, rhume,
+      [ecoulement_nasal, nez_bouche, eternuements],
+      0.60, medlineplus_rhume).
+
+regle(gr3_regle_015, rhume,
+      [ecoulement_nasal, mal_de_gorge, toux],
+      0.55, mayo_rhume).
